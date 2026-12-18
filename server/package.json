@@ -1,0 +1,14 @@
+{
+  "name": "neon-protocol-match-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free WebSocket room and realtime state server for Neon Protocol",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

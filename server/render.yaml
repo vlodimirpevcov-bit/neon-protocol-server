@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: neon-protocol-match
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
