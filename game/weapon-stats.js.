@@ -1,0 +1,45 @@
+window.NP_CALCULATE_WEAPON_STATS = function(baseWeapon, equipped) {
+  const stats = {
+    ...baseWeapon,
+    stats: { ...baseWeapon.stats }
+  };
+
+  for (const attachmentId of equipped) {
+    const attachment = window.NP_ATTACHMENTS.find(
+      item => item.id === attachmentId
+    );
+
+    if (!attachment) continue;
+
+    for (const [key, modifier] of Object.entries(
+      attachment.modifiers
+    )) {
+      if (typeof stats[key] !== "number") continue;
+
+      stats[key] = (
+        stats[key] + (modifier.add || 0)
+      ) * (modifier.mul || 1);
+    }
+  }
+
+  stats.damage = Math.max(1, stats.damage);
+  stats.mag = Math.max(1, Math.floor(stats.mag));
+  stats.reload = Math.max(0.1, stats.reload);
+
+  stats.stats.recoil = Math.max(
+    0.05,
+    stats.stats.recoil
+  );
+
+  stats.stats.adsTime = Math.max(
+    0.05,
+    stats.stats.adsTime
+  );
+
+  stats.stats.hipSpread = Math.max(
+    0.05,
+    stats.stats.hipSpread
+  );
+
+  return stats;
+};
