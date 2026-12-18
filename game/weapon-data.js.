@@ -1,0 +1,95 @@
+// База оружия Neon Protocol Mirage.
+// Пока сохраняем исходные характеристики пяти видов оружия.
+
+window.NP_WEAPON_DATA = [
+  {
+    id: "desert_eagle",
+    name: "DESERT EAGLE",
+    mag: 7,
+    reserve: 35,
+    rate: 0.34,
+    reload: 1.35,
+    cost: 700,
+    team: "any",
+    damage: 72,
+    desc: "Точный одиночный выстрел",
+    stats: {
+      recoil: 1.0,
+      adsTime: 0.25,
+      hipSpread: 0.8
+    },
+    slots: ["barrel", "stock", "optic", "magazine", "muzzle"]
+  },
+  {
+    id: "ak47",
+    name: "AK-47",
+    mag: 30,
+    reserve: 90,
+    rate: 0.105,
+    reload: 1.7,
+    cost: 2700,
+    team: "T",
+    damage: 28,
+    desc: "Автоматическая винтовка",
+    stats: {
+      recoil: 1.0,
+      adsTime: 0.30,
+      hipSpread: 1.0
+    },
+    slots: ["barrel", "stock", "optic", "magazine", "muzzle"]
+  },
+  {
+    id: "m4a1",
+    name: "M4A1",
+    mag: 30,
+    reserve: 90,
+    rate: 0.085,
+    reload: 1.55,
+    cost: 2900,
+    team: "CT",
+    damage: 25,
+    desc: "Стабильная автоматическая винтовка",
+    stats: {
+      recoil: 0.8,
+      adsTime: 0.24,
+      hipSpread: 0.7
+    },
+    slots: ["barrel", "stock", "optic", "magazine", "muzzle"]
+  },
+  {
+    id: "awp",
+    name: "AWP",
+    mag: 5,
+    reserve: 20,
+    rate: 0.95,
+    reload: 2.25,
+    cost: 4750,
+    team: "any",
+    damage: 100,
+    desc: "Мощная снайперская винтовка",
+    stats: {
+      recoil: 1.5,
+      adsTime: 0.55,
+      hipSpread: 2.0
+    },
+    slots: ["barrel", "stock", "optic", "magazine", "muzzle"]
+  },
+  {
+    id: "breach_shotgun",
+    name: "BREACH SHOTGUN",
+    mag: 8,
+    reserve: 40,
+    rate: 0.62,
+    reload: 1.9,
+    cost: 0,
+    team: "any",
+    damage: 44,
+    desc: "Дробовик",
+    stats: {
+      recoil: 1.4,
+      adsTime: 0.40,
+      hipSpread: 2.5
+    },
+    slots: ["barrel", "stock", "optic", "magazine", "muzzle"]
+  }
+];
