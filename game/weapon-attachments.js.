@@ -1,0 +1,51 @@
+window.NP_ATTACHMENTS = [
+  {
+    id: "red_dot",
+    name: "Red Dot",
+    slot: "optic",
+    description: "Удобный прицел",
+    modifiers: {
+      adsTime: { mul: 0.9 },
+      hipSpread: { mul: 0.95 }
+    }
+  },
+  {
+    id: "heavy_barrel",
+    name: "Heavy Barrel",
+    slot: "barrel",
+    description: "Увеличивает урон",
+    modifiers: {
+      damage: { add: 4 },
+      recoil: { mul: 0.9 },
+      adsTime: { add: 0.05 }
+    }
+  },
+  {
+    id: "tactical_stock",
+    name: "Tactical Stock",
+    slot: "stock",
+    description: "Уменьшает отдачу",
+    modifiers: {
+      recoil: { mul: 0.85 }
+    }
+  },
+  {
+    id: "extended_mag",
+    name: "Extended Magazine",
+    slot: "magazine",
+    description: "Увеличивает магазин",
+    modifiers: {
+      mag: { add: 15 },
+      reload: { add: 0.2 }
+    }
+  },
+  {
+    id: "suppressor",
+    name: "Suppressor",
+    slot: "muzzle",
+    description: "Глушитель",
+    modifiers: {
+      recoil: { mul: 0.95 }
+    }
+  }
+];
