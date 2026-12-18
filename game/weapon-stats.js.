@@ -1,5 +1,5 @@
-window.NP_CALCULATE_WEAPON_STATS = function(baseWeapon, equipped) {
-  const stats = {
+window.NP_CALCULATE_WEAPON_STATS = function(baseWeapon, equipped = []) {
+  const result = {
     ...baseWeapon,
     stats: { ...baseWeapon.stats }
   };
@@ -12,34 +12,28 @@ window.NP_CALCULATE_WEAPON_STATS = function(baseWeapon, equipped) {
     if (!attachment) continue;
 
     for (const [key, modifier] of Object.entries(
-      attachment.modifiers
+      attachment.modifiers || {}
     )) {
-      if (typeof stats[key] !== "number") continue;
+      const target = typeof result[key] === "number"
+        ? result
+        : result.stats;
 
-      stats[key] = (
-        stats[key] + (modifier.add || 0)
-      ) * (modifier.mul || 1);
+      if (typeof target[key] !== "number") continue;
+
+      const add = modifier.add || 0;
+      const mul = modifier.mul ?? 1;
+
+      target[key] = (target[key] + add) * mul;
     }
   }
 
-  stats.damage = Math.max(1, stats.damage);
-  stats.mag = Math.max(1, Math.floor(stats.mag));
-  stats.reload = Math.max(0.1, stats.reload);
+  result.damage = Math.max(1, result.damage);
+  result.mag = Math.max(1, Math.floor(result.mag));
+  result.reload = Math.max(0.1, result.reload);
 
-  stats.stats.recoil = Math.max(
-    0.05,
-    stats.stats.recoil
-  );
+  result.stats.recoil = Math.max(0.05, result.stats.recoil);
+  result.stats.adsTime = Math.max(0.05, result.stats.adsTime);
+  result.stats.hipSpread = Math.max(0.05, result.stats.hipSpread);
 
-  stats.stats.adsTime = Math.max(
-    0.05,
-    stats.stats.adsTime
-  );
-
-  stats.stats.hipSpread = Math.max(
-    0.05,
-    stats.stats.hipSpread
-  );
-
-  return stats;
+  return result;
 };
