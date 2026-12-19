@@ -122,6 +122,42 @@ function handle(ws,msg){
  if(msg.type==='room:join'){if(link)return sendError(ws,'Сначала покиньте текущую комнату.');return joinRoom(ws,msg);}
  if(!link)return sendError(ws,'Сначала подключитесь к комнате.');
  const {room:r,player:p}=link;
+   if(msg.type==='shop:buy'){
+   if(!r.playing)return sendError(ws,'Матч ещё не начался.');
+   if(r.phase!=='buy')return sendError(ws,'Покупка доступна только во время закупки.');
+
+   const weapon=String(msg.weapon||'');
+   const config=WEAPON_CONFIG[weapon];
+
+   if(!config)return sendError(ws,'Такого оружия нет в магазине.');
+   if(p.inventory.includes(weapon))return sendError(ws,'Это оружие уже куплено.');
+   if(p.money<config.price)return sendError(ws,'Недостаточно денег.');
+
+   p.money-=config.price;
+   p.inventory.push(weapon);
+   p.ammo[weapon]=config.magazine;
+
+   send(ws,'shop:result',{
+     success:true,
+     weapon,
+     money:p.money,
+     inventory:p.inventory,
+     ammo:p.ammo
+   });
+
+   emitRoom(r);
+   return;
+ }
+
+ if(msg.type==='shop:state'){
+   send(ws,'shop:state',{
+     money:p.money,
+     inventory:p.inventory,
+     ammo:p.ammo,
+     weapons:WEAPON_CONFIG
+   });
+   return;
+ }
  if(msg.type==='room:leave'){p.online=false;removePlayer(r,p,'left');return;}
  if(msg.type==='player:ready'){p.ready=!!msg.ready;emitRoom(r);return;}
  if(msg.type==='room:settings'){
