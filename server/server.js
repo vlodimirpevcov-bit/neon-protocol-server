@@ -60,7 +60,27 @@ const code = () => crypto.randomBytes(4).toString('hex').toUpperCase();
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map(x=>x.trim()).filter(Boolean);
 const clean = (v, max=20) => String(v ?? '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0,max) || 'PLAYER';
 const send = (ws, type, data={}) => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({type,...data})); };
-function publicPlayer(p){ return {id:p.id,nick:p.nick,team:p.team,ready:p.ready,online:p.online,ping:p.ping||0,avatar:p.nick.slice(0,2).toUpperCase(),x:p.state.x,y:p.state.y,z:p.state.z,yaw:p.state.yaw,pitch:p.state.pitch,weapon:p.state.weapon,firing:p.state.firing,money:p.money,inventory:p.inventory,ammo:p.ammo
+function publicPlayer(p){
+  return {
+    id:p.id,
+    nick:p.nick,
+    team:p.team,
+    ready:p.ready,
+    online:p.online,
+    ping:p.ping||0,
+    avatar:p.nick.slice(0,2).toUpperCase(),
+    x:p.state.x,
+    y:p.state.y,
+    z:p.state.z,
+    yaw:p.state.yaw,
+    pitch:p.state.pitch,
+    weapon:p.state.weapon,
+    firing:p.state.firing,
+    money:p.money,
+    inventory:p.inventory,
+    ammo:p.ammo
+  };
+}
 function roomSummary(r){ return {code:r.code,name:r.name,host:r.host,privacy:r.privacy,count:[...r.players.values()].filter(p=>p.online).length,max:r.max,playing:r.playing}; }
 function snapshot(r){ return {room:roomSummary(r),players:[...r.players.values()].filter(p=>p.online).map(publicPlayer),chat:r.chat.slice(-30)}; }
 function broadcast(r,type,data={}){ const msg=JSON.stringify({type,...data}); for(const p of r.players.values()) if(p.online&&p.ws?.readyState===WebSocket.OPEN)p.ws.send(msg); }
