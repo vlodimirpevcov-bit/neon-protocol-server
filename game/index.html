@@ -1256,6 +1256,16 @@ function netRenderRoom(){const r=NET.room;$('netRoomCode').textContent=r?.code||
 }
 function netChatLine(item){const box=$('netChat');if(box.children.length===1&&box.textContent.includes('появятся'))box.innerHTML='';const line=document.createElement('div');line.className='chatLine';const b=document.createElement('b');b.textContent=item.nick+': ';line.append(b,document.createTextNode(item.text));box.append(line);box.scrollTop=box.scrollHeight;}
 function netHandle(m){
+  if(m.type==='shop:result'){
+   showToast(m.message || (m.success ? 'ПОКУПКА УСПЕШНА' : 'ПОКУПКА НЕ УДАЛАСЬ'));
+   netSend('shop:state');
+   return;
+ }
+ if(m.type==='shop:state'){
+   window.shopState=m;
+   showToast('БАЛАНС: '+m.money);
+   return;
+ }
  if(m.type==='error'){NET.objectivePending=false;NET.defusePending=false;NET.objectiveActionStarted=false;NET.defuseActionStarted=false;showToast(m.message||'Сетевая ошибка');return;}
  if(m.type==='room:joined'){NET.self=m.self;NET.resumeToken=m.resumeToken||NET.resumeToken;NET.room=m.room;NET.onlineMatch=!!m.room.playing;NET.players=m.players||[];NET.chat=m.chat||[];NET.myReady=!!NET.players.find(p=>p.id===NET.self)?.ready;NET.team=NET.players.find(p=>p.id===NET.self)?.team||'T';NET.room.code=m.room.code;NET.remote.clear();$('netChat').innerHTML='';NET.chat.forEach(netChatLine);netRenderRoom();netStatus('В ЛОББИ · '+NET.room.code,true);window.__npInviteCode='';return;}
  if(m.type==='room:update'){NET.room=m.room;NET.players=m.players||[];NET.myReady=!!NET.players.find(p=>p.id===NET.self)?.ready;NET.team=NET.players.find(p=>p.id===NET.self)?.team||NET.team;netRenderRoom();return;}
