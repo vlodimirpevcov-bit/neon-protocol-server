@@ -82,7 +82,11 @@ function joinRoom(ws,msg){
   if(r.playing&&!p)return sendError(ws,'Матч уже начался. Новые игроки не принимаются.');
   if(!p){if([...r.players.values()].filter(x=>x.online).length>=r.max)return sendError(ws,'В комнате нет свободных мест.');
     const team=[...r.players.values()].filter(x=>x.team==='CT').length <= [...r.players.values()].filter(x=>x.team==='T').length ? 'CT':'T';
-    p={id:id(8),resumeToken:id(24),nick:clean(msg.nick),team,ready:false,online:true,ws,ping:0,lastState:now(),lastPos:null,state:{x:0,y:0,z:58,yaw:0,pitch:0,weapon:0,firing:false}};r.players.set(p.id,p);
+    p={id:id(8),resumeToken:id(24),nick:clean(msg.nick),team,ready:false,online:true,ws,ping:0,lastState:now(),lastPos:null,state:{x:0,y:0,z:58,yaw:0,pitch:0,weapon:0,firing:false},
+money:START_MONEY,
+inventory:[],
+ammo:{}
+}
   }else{p.online=true;p.ws=ws;p.nick=clean(msg.nick||p.nick);p.lastState=now();}
   sockets.set(ws,{room:r,player:p}); send(ws,'room:joined',{self:p.id,resumeToken:p.resumeToken,...snapshot(r)}); emitRoom(r);
 }
