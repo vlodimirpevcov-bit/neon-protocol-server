@@ -16,6 +16,34 @@ class TinyWebSocket extends EventEmitter {
     }}
 }
 class WebSocketServer extends EventEmitter {constructor({server,maxPayload=8192}={}){super();this.maxPayload=maxPayload;server.on('upgrade',(req,socket)=>{const key=req.headers['sec-websocket-key'];const origin=req.headers.origin;if(allowedOrigins.length&&origin&&!allowedOrigins.includes(origin)){socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');socket.destroy();return;}if(!key||req.headers.upgrade?.toLowerCase()!=='websocket'){socket.destroy();return;}const accept=crypto.createHash('sha1').update(key+WS_GUID).digest('base64');socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+accept+'\r\n\r\n');this.emit('connection',new TinyWebSocket(socket,this.maxPayload),req);});}}
+const START_MONEY = 800;
+
+const WEAPON_CONFIG = {
+  "AK-47": {
+    price: 2700,
+    damage: 36,
+    fireRate: 100,
+    magazine: 30,
+    reload: 2500,
+    automatic: true
+  },
+  "M4A1": {
+    price: 3100,
+    damage: 33,
+    fireRate: 90,
+    magazine: 30,
+    reload: 2500,
+    automatic: true
+  },
+  "AWM": {
+    price: 4750,
+    damage: 100,
+    fireRate: 1200,
+    magazine: 5,
+    reload: 3500,
+    automatic: false
+  }
+};
 const WebSocket={OPEN:TinyWebSocket.OPEN};
 
 const PORT = Number(process.env.PORT || 3001);
