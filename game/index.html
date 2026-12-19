@@ -1253,6 +1253,85 @@ function netSend(type,data={}){
   }
   return false;
 }
+ // LOBBY REQUEST CONTROL
+const LobbyUI = {
+  pendingReady: null,
+  pendingStart: false,
+  requestTimer: null,
+  countdownTimer: null
+};
+
+function lobbyClearPending(){
+  LobbyUI.pendingReady = null;
+  LobbyUI.pendingStart = false;
+  clearTimeout(LobbyUI.requestTimer);
+  LobbyUI.requestTimer = null;
+  netRenderRoom();
+}
+
+function lobbyReadyClick(){
+  if(!NET.room || LobbyUI.pendingReady !== null) return;
+
+  const desired = !NET.myReady;
+
+  if(!netSend('player:ready',{ready:desired})){
+    showToast('НЕТ СОЕДИНЕНИЯ С СЕРВЕРОМ');
+    return;
+  }
+
+  LobbyUI.pendingReady = desired;
+  netRenderRoom();
+
+  LobbyUI.requestTimer = setTimeout(()=>{
+    if(LobbyUI.pendingReady !== null){
+      LobbyUI.pendingReady = null;
+      netRenderRoom();
+      showToast('СЕРВЕР НЕ ПОДТВЕРДИЛ READY');
+    }
+  },5000);
+}
+
+function lobbyStartClick(){
+  if(!NET.room || LobbyUI.pendingStart) return;
+
+  if(!netSend('room:start')){
+    showToast('НЕТ СОЕДИНЕНИЯ С СЕРВЕРОМ');
+    return;
+  }
+
+  LobbyUI.pendingStart = true;
+  netRenderRoom();
+
+  LobbyUI.requestTimer = setTimeout(()=>{
+    if(LobbyUI.pendingStart){
+      LobbyUI.pendingStart = false;
+      netRenderRoom();
+      showToast('НЕ УДАЛОСЬ ЗАПУСТИТЬ ОТСЧЁТ');
+    }
+  },7000);
+}
+
+function lobbyRenderCountdown(){
+  clearInterval(LobbyUI.countdownTimer);
+
+  const update = ()=>{
+    const end = Number(NET.room?.countdownEndsAt || 0);
+
+    if(!end){
+      clearInterval(LobbyUI.countdownTimer);
+      LobbyUI.countdownTimer = null;
+      return;
+    }
+
+    const seconds = Math.max(0,Math.ceil((end-Date.now())/1000));
+    netStatus('МАТЧ НАЧНЁТСЯ ЧЕРЕЗ '+seconds+' СЕКУНД');
+  };
+
+  if(NET.room?.lobbyPhase === 'countdown'){
+    update();
+    LobbyUI.countdownTimer = setInterval(update,200);
+  }
+}
  function buyWeapon(weapon){
   netSend('shop:buy',{weapon});
 }
