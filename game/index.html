@@ -1246,7 +1246,13 @@ let player={x:0,y:0,z:58,vy:0,yaw:0,pitch:-.03,onGround:true};
 // Online transport: WebSocket room service, bounded state updates and automatic reconnect.
 const NET={ws:null,connected:false,connecting:false,room:null,self:null,team:'T',resumeToken:'',reconnect:false,explicitLeave:false,retry:0,retryTimer:null,lastSend:0,lastPing:0,ping:0,players:[],remote:new Map(),onlineMatch:false,applyingRound:false,objectiveActionStarted:false,objectivePending:false,defuseActionStarted:false,defusePending:false};
 function netStatus(t,good=false){$('onlineStatus').textContent=t;$('onlineStatus').style.color=good?'#8ce4df':'#e6b45e';$('menuConnectionText').textContent=NET.connected?'СЕТЬ · '+(NET.room?.code||'ONLINE'):'ЛОКАЛЬНАЯ СЕССИЯ';}
-function netSend(type,data={}){if(NET.ws&&NET.ws.readyState===WebSocket.OPEN)NET.ws.send(JSON.stringify({type,...data}));}
+function netSend(type,data={}){
+  if(NET.ws && NET.ws.readyState===WebSocket.OPEN){
+    NET.ws.send(JSON.stringify({type,...data}));
+    return true;
+  }
+  return false;
+}
  function buyWeapon(weapon){
   netSend('shop:buy',{weapon});
 }
